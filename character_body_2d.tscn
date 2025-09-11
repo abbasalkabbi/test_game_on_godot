@@ -1,0 +1,110 @@
+[gd_scene load_steps=21 format=3 uid="uid://kki3vish6px3"]
+
+[ext_resource type="Texture2D" uid="uid://cr5eqs348yd1u" path="res://assest/Fierce Tooth/01-Idle/Idle 01.png" id="1_f50pn"]
+[ext_resource type="Script" uid="uid://bmmk6op748r5g" path="res://character_body_2d.gd" id="1_ij6vw"]
+[ext_resource type="Texture2D" uid="uid://5jo88vr3kji7" path="res://assest/Fierce Tooth/01-Idle/Idle 02.png" id="3_sxias"]
+[ext_resource type="Texture2D" uid="uid://wiucsbr8f652" path="res://assest/Fierce Tooth/01-Idle/Idle 03.png" id="4_ucfvk"]
+[ext_resource type="Texture2D" uid="uid://bs45spwkbcqaj" path="res://assest/Fierce Tooth/01-Idle/Idle 04.png" id="5_2dyae"]
+[ext_resource type="Texture2D" uid="uid://cb1m0dtdi2pij" path="res://assest/Fierce Tooth/01-Idle/Idle 05.png" id="6_2u5n8"]
+[ext_resource type="Texture2D" uid="uid://cdpa07tu8lael" path="res://assest/Fierce Tooth/01-Idle/Idle 06.png" id="7_73nau"]
+[ext_resource type="Texture2D" uid="uid://bt7v7kx7kyyvi" path="res://assest/Fierce Tooth/01-Idle/Idle 07.png" id="8_skrk8"]
+[ext_resource type="Texture2D" uid="uid://bjvgte7ied31l" path="res://assest/Fierce Tooth/01-Idle/Idle 08.png" id="9_ye16i"]
+[ext_resource type="Texture2D" uid="uid://d38daqn7lrba1" path="res://assest/Fierce Tooth/03-Jump/Jump 01.png" id="10_75u2t"]
+[ext_resource type="Texture2D" uid="uid://mjckudbolvjx" path="res://assest/Fierce Tooth/03-Jump/Jump 02.png" id="11_7qa1u"]
+[ext_resource type="Texture2D" uid="uid://bhqa6vw7y0h1y" path="res://assest/Fierce Tooth/03-Jump/Jump 03.png" id="12_8gu1l"]
+[ext_resource type="Texture2D" uid="uid://dv5nqrtkg2m6r" path="res://assest/Fierce Tooth/02-Run/Run 01.png" id="13_jsgy1"]
+[ext_resource type="Texture2D" uid="uid://bfg54fovkqmeu" path="res://assest/Fierce Tooth/02-Run/Run 02.png" id="14_el80s"]
+[ext_resource type="Texture2D" uid="uid://cyk1o5l6imb6o" path="res://assest/Fierce Tooth/02-Run/Run 03.png" id="15_oxcm1"]
+[ext_resource type="Texture2D" uid="uid://cu2qljvo0wgk6" path="res://assest/Fierce Tooth/02-Run/Run 04.png" id="16_ltww1"]
+[ext_resource type="Texture2D" uid="uid://bivr268iwq3mn" path="res://assest/Fierce Tooth/02-Run/Run 05.png" id="17_a7mna"]
+[ext_resource type="Texture2D" uid="uid://tbqsow04achb" path="res://assest/Fierce Tooth/02-Run/Run 06.png" id="18_lmwkj"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_k3r5w"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_f50pn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_sxias")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ucfvk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_2dyae")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_2u5n8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_73nau")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_skrk8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_ye16i")
+}],
+"loop": true,
+"name": &"idie",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_75u2t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_7qa1u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_8gu1l")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_f50pn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_jsgy1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_el80s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_oxcm1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_ltww1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_a7mna")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_lmwkj")
+}],
+"loop": true,
+"name": &"run",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ij6vw"]
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+script = ExtResource("1_ij6vw")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(3, 6)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_k3r5w")
+animation = &"idie"
+autoplay = "idie"
+frame_progress = 0.890127
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 5)
+shape = SubResource("CapsuleShape2D_ij6vw")
